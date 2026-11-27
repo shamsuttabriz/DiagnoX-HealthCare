@@ -125,6 +125,7 @@ const googleLogin = catchAsync(async (req: Request, res: Response) => {
     sameSite: "none",
     maxAge: 1000 * 60 * 60 * 24, // 24 hour or 1 day
   });
+  
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: false,

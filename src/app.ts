@@ -1,9 +1,9 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, {
-	type Application,
-	type Request,
-	type Response,
+  type Application,
+  type Request,
+  type Response,
 } from "express";
 import httpStatus from "http-status";
 import config from "./app/config";
@@ -14,10 +14,10 @@ import { AuthRoutes } from "./app/module/auth/auth.route";
 const app: Application = express();
 
 app.use(
-	cors({
-		origin: config.frontend_url,
-		credentials: true,
-	}),
+  cors({
+    origin: config.frontend_url,
+    credentials: true,
+  }),
 );
 
 // Enable URL-encoded form data parsing
@@ -31,10 +31,17 @@ app.use("/api/v1/auth", AuthRoutes);
 
 // Basic route
 app.get("/", async (req: Request, res: Response) => {
-	res.status(httpStatus.OK).json({
-		success: true,
-		message: "Welcome to PH Healthcare System Backend!",
-	});
+  res.status(httpStatus.OK).json({
+    success: true,
+    message: "Welcome to Tabriz's Backend Server!",
+    data: {
+      name: "Md.Shamsut Tabriz",
+      role: "Software Engineer",
+      location: "Bangladesh",
+      portfolio: "https://shamsuttabriz.vercel.app/",
+      status: "Server is running successfully!",
+    },
+  });
 });
 
 app.use(globalErrorHandler);
