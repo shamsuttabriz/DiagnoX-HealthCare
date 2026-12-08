@@ -4,10 +4,21 @@ import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
 import type { IRequestUser } from "./auth.interface";
 import { AuthService } from "./auth.service";
+import { PatientValidation } from "./auth.validation";
 
 const registerPatient = catchAsync(async (req: Request, res: Response) => {
-  const payload = req.body;
-  const result = await AuthService.registerPatient(payload);
+  const payload = PatientValidation.PatientRegistrationZodSchema.safeParse(
+    req.body,
+  );
+
+  if (!payload.success) {
+    let formattedError = "";
+    payload.error.issues.forEach((issue) => {
+      formattedError += issue.message;
+    });
+    throw new Error(formattedError);
+  }
+  const result = await AuthService.registerPatient(payload.data);
 
   const { accessToken, refreshToken, user, patient } = result;
 
@@ -125,7 +136,7 @@ const googleLogin = catchAsync(async (req: Request, res: Response) => {
     sameSite: "none",
     maxAge: 1000 * 60 * 60 * 24, // 24 hour or 1 day
   });
-  
+
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: false,
