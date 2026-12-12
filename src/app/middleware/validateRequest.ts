@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import z from "zod";
 import { catchAsync } from "../utils/catchAsync";
 
-export const UserValidation = (zodSchema: z.ZodObject) => {
+export const ValidateRequest = (zodSchema: z.ZodObject) => {
   return catchAsync((req: Request, res: Response, next: NextFunction) => {
     const payload = req.body ?? {};
 
